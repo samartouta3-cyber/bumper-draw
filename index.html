@@ -1,0 +1,133 @@
+import os
+
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bumper Lucky Draw | ₹2000 Entry</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        @import url('https://googleapis.com');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 antialiased">
+
+    <!-- Navigation -->
+    <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-ticket-simple text-amber-500 text-2xl rotate-[-15deg]"></i>
+                <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">BUMPER DRAW</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-300">
+                <a href="#grand-prize" class="hover:text-amber-400 transition">Grand Prize</a>
+                <a href="#all-prizes" class="hover:text-amber-400 transition">21 Prizes Pool</a>
+                <a href="#slots" class="hover:text-amber-400 transition">Live Counter</a>
+                <a href="#enter" class="hover:text-amber-400 transition">Enter Draw</a>
+            </div>
+            <div>
+                <a href="#enter" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-bold px-5 py-2 rounded-full text-sm shadow-lg shadow-orange-500/20 transition">Join Draw</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Grand Prize Showcase -->
+    <header id="grand-prize" class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(245,158,11,0.15),transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left Content -->
+            <div>
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Registration Slots Open
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-none mb-6">
+                    ₹2,000 Ticket <br>
+                    <span class="bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-500 bg-clip-text text-transparent">Win Mega Property</span>
+                </h1>
+                
+                <!-- Mega Prize Specs Dashboard -->
+                <div class="space-y-3 mb-8 text-slate-300 bg-slate-950/40 p-6 rounded-2xl border border-slate-800/80">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-warehouse text-amber-500 text-lg w-6"></i> <span><strong>895 sq. yd. Land</strong> with an installed 40 × 40 ft Warehouse structure.</span></div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-amber-500 text-lg w-6"></i> <span><strong>Additional 1,150 sq. yd. Plot</strong> situated directly behind the warehouse asset.</span></div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-maximize text-emerald-500 text-lg w-6"></i> <span class="text-white font-semibold">Total Combined Land Area: 2,045 Sq. Yards!</span></div>
+                </div>
+
+                <!-- Live Slots Counter -->
+                <div id="slots" class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm max-w-md mb-8">
+                    <div class="flex justify-between items-center mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span><i class="fa-solid fa-users text-amber-500 mr-1.5"></i> Total Entry Capacity</span>
+                        <span class="text-white">5,555 Total Slots</span>
+                    </div>
+                    <div class="w-full bg-slate-950 rounded-full h-3 mb-4 overflow-hidden p-0.5 border border-slate-800">
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full transition-all duration-500" style="width: 42%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <p><span class="text-amber-400 font-bold">2,341</span> Slots Filled</p>
+                        <p class="font-semibold text-emerald-400">3,214 Slots Remaining</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#enter" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-base px-8 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/10">Buy Your Entry File</a>
+                    <a href="#all-prizes" class="border border-slate-700 hover:border-slate-600 bg-slate-800/30 text-white font-semibold text-base px-8 py-3.5 rounded-xl transition">See Runner-Up Prizes</a>
+                </div>
+            </div>
+
+            <!-- Right Graphic Box with Live Warehouse Image -->
+            <div class="relative lg:ml-6 flex justify-center">
+                <div class="w-full max-w-md bg-gradient-to-br from-slate-800 to-slate-950 p-6 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl"></div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <span class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-[10px] font-extrabold px-3 py-1 rounded-md uppercase tracking-wider">Grand Prize Layout</span>
+                        <i class="fa-solid fa-building-shield text-slate-600 text-lg"></i>
+                    </div>
+                    <!-- Image component embedding -->
+                    <div class="rounded-2xl border border-slate-800 overflow-hidden mb-4 aspect-[4/3] bg-slate-900">
+                        <img src="https://unsplash.com" alt="Industrial Warehouse Asset" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs text-slate-400 text-center bg-slate-900/60 py-3 rounded-xl border border-slate-800/80">
+                        <i class="fa-solid fa-bolt text-amber-500 mr-1.5 animate-pulse"></i> Draw activates instantly as all 5,555 slots close.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prizes Tiers Layout Grid -->
+    <section id="all-prizes" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-extrabold text-white mb-4">Complete 21 Prize Layouts</h2>
+            <p class="text-slate-400 text-sm">Once the total slot counter drops to zero, 21 unique participant index values will be pulled live from verified transaction arrays.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 2nd Prize -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 hover:border-slate-700 transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 rounded-xl aspect-[16/10] overflow-hidden mb-4 border border-slate-800 relative">
+                        <img src="https://unsplash.com" alt="Gold Tola Bar" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-yellow-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">2nd Prize</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">1 Tola Gold</h3>
+                    <p class="text-slate-400 text-xs leading-normal">Physical delivery of certified purity investment grade yellow gold asset bars.</p>
+                </div>
+            </div>
+            <!-- 3rd Prize -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 hover:border-slate-700 transition flex flex-col justify-between">
+                <div>
+                    <div class="bg-slate-900 rounded-xl aspect-[16/10] overflow-hidden mb-4 border border-slate-800 relative">
+                        <img src="https://unsplash.com" alt="Sport Motorbike commuter" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-orange-500 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase tracking-wider">3rd Prize</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">Pulsar 125 CC</h3>
+                    <p class="text-slate-400 text-xs leading-normal">Brand new performance model commuter motorcycle containing clear factory clearances.</p>
+                </div>
+            </div>
+            <!-- 4th Prize -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-4 hover:border-slate-700 transition flex flex-col justify-between">
+                <div>
